@@ -12,7 +12,7 @@ set clk_dac0 [get_clocks -of_objects [get_nets -of_objects [get_pins -hier -filt
 # this is also tProc timing clock
 set clk_dac2 [get_clocks -of_objects [get_nets -of_objects [get_pins -hier -filter {name =~ */usp_rf_data_converter_0/clk_dac2}]]]
 
-set clk_ddr4  [get_clocks -of_objects [get_nets -of_objects [get_pins -hier -filter {name =~ */ddr4/ddr4_0/c0_ddr4_ui_clk}]]]
+# removed with DDR4: set clk_ddr4  [get_clocks -of_objects [get_nets -of_objects [get_pins -hier -filter {name =~ */ddr4/ddr4_0/c0_ddr4_ui_clk}]]]
 
 # AXI clock to data clocks
 set_clock_group -name clk_axi_to_adc2 -asynchronous \
@@ -71,14 +71,14 @@ set_clock_group -name clk_core_to_adc2 -asynchronous \
 #    -group [get_clocks $clk_adc2_x2]
 
 # AXI clock and DDR4 clock
-set_clock_group -name clk_axi_to_ddr4 -asynchronous \
-    -group [get_clocks $clk_axi] \
-    -group [get_clocks $clk_ddr4]
+# removed with DDR4: set_clock_group -name clk_axi_to_ddr4 -asynchronous \
+# removed with DDR4:     -group [get_clocks $clk_axi] \
+# removed with DDR4:     -group [get_clocks $clk_ddr4]
 
 # AXI clock and readout data clock
-set_clock_group -name clk_ddr4_to_adc2 -asynchronous \
-    -group [get_clocks $clk_ddr4] \
-    -group [get_clocks $clk_adc2]
+# removed with DDR4: set_clock_group -name clk_ddr4_to_adc2 -asynchronous \
+# removed with DDR4:     -group [get_clocks $clk_ddr4] \
+# removed with DDR4:     -group [get_clocks $clk_adc2]
 
 #set_clock_group -name clk_adc2_to_adc2_x2 -asynchronous \
 #    -group [get_clocks $clk_adc2] \
